@@ -6,7 +6,7 @@
 
 ## Resumo executivo
 
-Há uma necessidade documentada de apoio linguístico e de comunicação no sistema prisional paulista. A base oficial SISDEPEN do 19º ciclo (julho–dezembro de 2025) registra **1.087 pessoas de nacionalidade estrangeira no CDP I de Guarulhos** e **45 na Penitenciária I**. A mesma base soma **1.435 pessoas estrangeiras em todo o estado de São Paulo** (1.248 homens e 187 mulheres). O CDP II e a Penitenciária II não trazem contagem preenchida no campo correspondente; isso deve ser descrito como dado ausente, não como zero. Esses números são uma fotografia de 31/12/2025 e não medem demanda por serviço pago.
+Há uma necessidade documentada de apoio linguístico e de comunicação no sistema prisional paulista. A base oficial SISDEPEN do 19º ciclo (julho–dezembro de 2025) registra **1.087 pessoas de nacionalidade estrangeira no CDP I de Guarulhos** e **45 na Penitenciária I**. A linha validada do CDP II registra **0 homens e 0 mulheres**; os campos correspondentes da Penitenciária II estão em branco e não devem ser tratados como zero. A mesma base soma **1.435 pessoas estrangeiras em todo o estado de São Paulo** (1.248 homens e 187 mulheres). Esses números são uma fotografia de 31/12/2025 e não medem demanda por serviço pago.
 
 O projeto pode ser estudado como serviço de **tradução, organização documental e apoio administrativo às famílias nos canais oficiais**. A proposta não deve incluir análise jurídica de processos, estratégia de defesa, representação, captação remunerada de clientes ou intermediação de dinheiro e objetos para a prisão. As atividades de consulta, assessoria e direção jurídicas são privativas de advogados; a regra também alcança a captação de causas e a participação em honorários.
 
@@ -50,7 +50,8 @@ A página da SENAPPEN consultada lista o 19º ciclo SISDEPEN (julho–dezembro d
 | Estado de São Paulo | 1.435 (1.248 homens; 187 mulheres) | Soma do campo de total de estrangeiros para as linhas com UF = SP |
 | CDP I de Guarulhos | 1.087 homens | Campo validado por unidade no item 5.8 |
 | Penitenciária I de Guarulhos | 45 homens | Campo validado por unidade no item 5.8 |
-| CDP II e Penitenciária II de Guarulhos | Sem contagem preenchida no campo consultado | Não tratar como zero; confirmar o dado antes de tomar decisão |
+| CDP II de Guarulhos | 0 homens e 0 mulheres | Campo validado com zeros explícitos no item 5.8 |
+| Penitenciária II de Guarulhos | Sem contagem preenchida no campo consultado | Dado ausente; não tratar como zero e confirmar antes de tomar decisão |
 
 O número do CDP I torna o problema de comunicação mais concreto do que o informe anterior sugeria. Ainda assim, **não informa quantas famílias precisam de ajuda, quantas vivem no exterior ou quantas pagariam**. A cifra de 547 prisões por tráfico no aeroporto em 2024 também não permite inferir nacionalidade, unidade de custódia, desfecho judicial ou procura por serviços; não deve ser usada como dimensionamento do mercado.
 
