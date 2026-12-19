@@ -87,6 +87,7 @@ h3 { font-size:1em; font-weight:650 }
 .intro h1 b { color:var(--orange); font-weight:400 }
 .intro .lead { margin:clamp(20px,3.4vh,40px) 0 0; max-width:43ch; font-size:clamp(1.04rem,1.35vw,1.38rem); line-height:1.53 }
 .actions { display:flex; gap:18px 25px; flex-wrap:wrap; align-items:center; margin:clamp(26px,4.5vh,48px) 0 0 }
+.intro .summary { margin-top:20px }
 .intro .caption { max-width:53ch; border-top:1px solid #d5ded7; padding-top:18px; margin-top:clamp(32px,6vh,68px) }
 .hero-art { position:relative; background:var(--mint); overflow:hidden }
 .hero-art img { width:100%; height:100%; object-fit:cover; object-position:center; position:absolute; inset:0 }
@@ -101,7 +102,7 @@ h3 { font-size:1em; font-weight:650 }
 .arrows .ahead { color:var(--teal); border:1px solid #c3d9d3; padding:9px 16px }
 .arrows a:hover { background:var(--mint) }
 /* Análise, identidade e dados */
-.series,.roles,.statement,.offer,.evidence,.channels,.library,.calculator { display:grid; gap:clamp(22px,2.6vw,50px); grid-template-columns:repeat(2,minmax(0,1fr)) }
+.series,.roles,.statement,.offer,.evidence,.channels,.library,.calculator,.agent-phases { display:grid; gap:clamp(22px,2.6vw,50px); grid-template-columns:repeat(2,minmax(0,1fr)) }
 .series,.roles { grid-template-columns:repeat(3,minmax(0,1fr)) }
 .series section,.role,.statement section,.channels section { border-top:1px solid #bececb; padding-top:20px }
 .ordinal,.big-stat .value { font:normal 2.8rem/1 var(--serif); letter-spacing:-.04em; color:var(--teal); margin-bottom:18px }
@@ -134,6 +135,22 @@ tbody th { font-weight:600 }
 .role p { margin-bottom:18px }
 .outcome { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); font-size:.9em }
 .outcome b { display:block; margin-bottom:2px }
+.agent-phases section { --accent:var(--deep) }
+.agent-phases section+section { --accent:var(--burnt) }
+.agent-phases h2 { color:var(--accent); margin-bottom:12px }
+.agent-phases ul { list-style:none; padding:0; margin:0; border-top:1px solid #bececb }
+.agent-phases li { border-bottom:1px solid var(--line) }
+.agent-phases button { display:grid; grid-template-columns:2.3em 1fr 1.2em; gap:.5em; align-items:center; padding:.72em 0; width:100%; text-align:left; line-height:1.35; color:var(--text) }
+.agent-phases button:hover { background:#eef4f1 }
+.agent-id { align-self:start; color:var(--accent); font-weight:700; text-align:center; font-variant-numeric:tabular-nums }
+.agent-task { display:block; font-size:.94em; margin-top:3px }
+.agent-phases .icon { color:var(--accent); transform:rotate(90deg) }
+.agent-phases [aria-expanded=true] .icon { transform:rotate(-90deg) }
+.agent-phases li p { margin:0 1.7em .85em 3.1em; padding-left:.85em; border-left:2px solid var(--accent); font-size:.9em }
+.agent-phases li strong { color:var(--accent) }
+@media screen {
+  .agent-phases [aria-expanded=false]+p { display:none }
+}
 .offer h2,.library h2 { margin-bottom:16px }
 .offer h2 { color:var(--deep); min-height:2.25em }
 .offer section+section h2 { color:var(--burnt) }
@@ -211,6 +228,12 @@ tbody th { font-weight:600 }
 .official h3 { font-size:.93em }
 .official .references { gap:5px 16px; font-size:.93em }
 noscript { display:block; padding:3rem; line-height:2 }
+@media screen and (min-width:1001px) and (min-height:821px) and (max-height:940px) {
+  .slide.equipe,.slide.agentes { padding-block:25px }
+  .equipe .section-head,.agentes .section-head { margin-bottom:22px }
+  .equipe .note,.agentes .note { margin-top:20px }
+  .equipe .role-icon,.equipe .role p { margin-bottom:10px }
+}
 @media (max-height:820px) and (min-width:1001px) {
   :root { --bar:69px; --foot:60px }
   .index { padding-top:12px }
@@ -233,6 +256,7 @@ noscript { display:block; padding:3rem; line-height:2 }
   .role-icon { margin-bottom:8px }
   .role p { margin-bottom:10px }
   .role .outcome { padding-top:9px }
+  .agent-phases button { padding-block:.52em }
   .selector nav a { padding-block:12px }
   .case ol { margin:12px 0 }
   .case li { margin:6px 0 }
@@ -245,6 +269,10 @@ noscript { display:block; padding:3rem; line-height:2 }
   :root { --gutter:clamp(28px,3.55vw,65px) }
   .pager { padding-block:7px }
   .intro { padding-block:24px }
+  .intro .summary { margin-top:14px }
+  .intro .caption { margin-top:17px; padding-top:12px }
+  .library .doc { padding-block:8px }
+  .library section>.external { margin-top:12px }
   .slide:not(.capa) { padding-block:18px }
   .section-head { margin-bottom:16px }
   .section-head .lead { max-width:92ch }
@@ -326,7 +354,7 @@ noscript { display:block; padding:3rem; line-height:2 }
   .progress .meter { display:none }
   .arrows { gap:6px }
   .arrows a,.arrows .ahead { padding:10px 9px; gap:7px; font-size:.84rem }
-  .series,.roles,.statement,.offer,.evidence,.channels,.library,.calculator,.processes { grid-template-columns:1fr; gap:24px }
+  .series,.roles,.statement,.offer,.evidence,.channels,.library,.calculator,.processes,.agent-phases { grid-template-columns:1fr; gap:24px }
   .note { grid-template-columns:1fr; gap:6px; padding:15px }
   .ordinal { font-size:2rem; margin-bottom:10px }
   .role { display:grid; grid-template-columns:36px 1fr; gap:8px }
@@ -368,7 +396,7 @@ noscript { display:block; padding:3rem; line-height:2 }
 @media print {
   @page { size:A4 portrait; margin:16mm }
   :root { --gutter:0; background:white; font-size:11pt }
-  .bar,.index,.compact,.pager,.skip,.actions,.selector,.inline-actions,.scenarios,.slide>.external,.guide { display:none !important }
+  .bar,.index,.compact,.pager,.skip,.actions,.summary,.selector,.inline-actions,.scenarios,.slide>.external,.guide { display:none !important }
   body,.frame,.presentation,#stage,.hero,.slide,.case,.slide:not(.capa),.intro { width:auto; display:block; margin:0; min-height:0; padding:0; background:white }
   .print-head { display:flex; justify-content:space-between; padding-bottom:12px; margin-bottom:24px; border-bottom:1px solid var(--teal); color:var(--teal); font-size:10pt }
   .intro h1 { font-size:40pt; max-width:none }
@@ -389,6 +417,11 @@ noscript { display:block; padding:3rem; line-height:2 }
   .role,.series section,.statement section,.offer section,.channels section,.library section,.calculation { display:block; margin:0 0 16pt }
   .role header,.offer h2 { min-height:0 }
   .role-icon,.ordinal { display:none }
+  .agent-phases { grid-template-columns:1fr 1fr; gap:18pt; font-size:10pt }
+  .agent-phases li { break-inside:avoid }
+  .agent-phases button { grid-template-columns:1.8em 1fr; padding:.55em 0 .3em }
+  .agent-phases li p { margin:0 0 .65em 2.5em }
+  .agent-phases .icon { display:none }
   .role p,.series p { margin:7pt 0 }
   .statement p { font-size:15pt }
   .steps li { grid-template-columns:28px 120px 1fr 100px; gap:8px }

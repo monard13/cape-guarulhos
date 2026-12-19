@@ -29,10 +29,12 @@
   let scenario = 0;
   const presets = [[4800,260,100,90,2], [4800,260,100,90,3.5], [4800,260,180,90,2]];
   let values = presets[0].map(String);
-  const groupAt = i => i < 4 ? 0 : i < 11 ? 4 : 11;
-  const heading = i => t["group" + groupAt(i)];
+  const groups = ["capa", "equipe", "custos"];
+  const heading = i => t["group_" + groups.findLast(slug => pages.indexOf(slug) <= i)];
+  const openAgents = new Set();
   const pageUrl = (slug, id = -1, lng = lang) => `#/${lng}/${slug}${slug === "processos" && routes[id] ? "/" + routes[id] : ""}`;
   const guideUrl = () => `guia-reuniao-${lang}.pdf`;
+  const summaryUrl = "resumo-executivo-cape-guarulhos-pt.pdf";
   const fileUrl = k => `${repository}/blob/main/${files[k]}`;
   const external = (url, name, cls = "external") => `<a href="${url}" class="${cls}" target="_blank" rel="noopener noreferrer" title="${t.openNew}">${name}${icon("out")}</a>`;
   const references = keys => `<div class="references">${keys.map(k => external(sources[k][1], sources[k][0])).join("")}</div>`;
@@ -54,6 +56,7 @@
         <h1>${t.coverA} <em>${t.coverB}<b>.</b></em></h1>
         <p class="lead">${t.intro_capa}</p>
         <div class="actions">${jump("analise",t.start,"primary")}${jump("fluxo",t.toFlow,"link")}</div>
+        <a class="link summary" href="${summaryUrl}" target="_blank" rel="noopener noreferrer" title="${t.openNew}">${icon("document")}${t.summary}</a>
         <p class="caption">${t.coverCaption}</p>
       </div>
       <figure class="hero-art"><img src="assets/familias.webp" width="1122" height="1402" alt="${t.illust}" fetchpriority="high"></figure>
@@ -76,11 +79,28 @@
   }
   function team() {
     return `<div class="roles">${range(3,i => `<section class="role">
-      <div class="role-icon">${icon(["scale","social","list"][i])}</div>
+      <div class="role-icon">${icon(["list","social","scale"][i])}</div>
       <header><h2>${t["role"+(i+1)]}</h2><span>${t["badge"+(i+1)]}</span></header>
       <p>${t["task"+(i+1)]}</p>
       <div class="outcome"><b>${t.deliverFirst}</b>${t["work"+(i+1)]}</div>
-    </section>`)}</div>${note(t.coord,t.coordText)}`;
+    </section>`)}</div>${note(t.independence,t.independenceText)}
+    <div class="inline-actions">${jump("agentes",t.toAgents)}</div>`;
+  }
+  function agents() {
+    const phases = [["A1","A3","A5","A8"], ["A2","A4","A6","A7"]];
+    const row = id => {
+      const {name, task, check} = t.agents[id];
+      return `<li>
+        <button type="button" data-agent="${id}" aria-expanded="${openAgents.has(id)}" aria-controls="review-${id}">
+          <span class="agent-id">${id}</span><span><b>${name}</b><span class="agent-task">${task}</span></span>${icon("arrow")}
+        </button>
+        <p id="review-${id}"><strong>${t.reviewCheck}</strong> ${check}</p>
+      </li>`;
+    };
+    return `<div class="agent-phases">${phases.map((ids,i) => `<section>
+      <h2>${i ? t.laterTests : t.firstTest}</h2>
+      <ul>${ids.map(row).join("")}</ul>
+    </section>`).join("")}</div>${note(t.decisionSheet,t.sheetText)}`;
   }
   function services() {
     return `<div class="offer">${range(2, group=> `<section><h2>${group ? t.free : t.own}</h2>
@@ -161,7 +181,7 @@
     </li>`)}</ol>${external(fileUrl("forms"),t.templates)}`;
   }
   function library() {
-    const docs = [[guideUrl(),t.brief,t.pdfdesc],[fileUrl("report"),t.report,t.reviewdesc],[fileUrl("manual"),t.procedures,t.prodesc],[fileUrl("forms"),t.forms,t.formdesc]];
+    const docs = [[summaryUrl,t.summary,t.summaryDesc],[guideUrl(),t.brief,t.pdfdesc],[fileUrl("report"),t.report,t.reviewdesc],[fileUrl("manual"),t.procedures,t.prodesc],[fileUrl("forms"),t.forms,t.formdesc]];
     const groups = [["data","csv","unit","complex","faq","res","port"],["oab","prov","cress","social","conf"],["lgpd","international","incident","reg","vie","mj","cnj"],["translator","atp","apost","cnb"],["mat","nfe","tax"]];
     return `<div class="library">
       <section><h2>${t.records}</h2>
@@ -178,6 +198,7 @@
     missao:() => `<div class="statement">${[t.mission,t.vision].map((label,i)=>`<section><h2>${label}</h2><p>${t["m"+(i+1)]}</p></section>`).join("")}</div>${note(t.practical,t.mnote)}`,
     dados:dataPage,
     equipe:team,
+    agentes:agents,
     servicos:services,
     fluxo:flow,
     processos:processes,
@@ -204,7 +225,7 @@
     el("print").innerHTML = icon("print");
     el("toc").setAttribute("aria-label", t.contents);
     el("toc").innerHTML = pages.map((slug,i)=>`
-      ${i===groupAt(i) ? `<p>${heading(i)}</p>` : ""}
+      ${groups.includes(slug) ? `<p>${heading(i)}</p>` : ""}
       <a href="${pageUrl(slug)}" ${i===current ? 'aria-current="page"' : ""}><span>${pad(i+1)}</span>${t["nav_"+slug]}</a>
     `).join("");
     el("guide").href = guideUrl();
@@ -251,6 +272,14 @@
   el("choose").addEventListener("change", e=>{location.hash=pageUrl(e.target.value);});
   el("print").addEventListener("click",()=>window.print());
   el("stage").addEventListener("click",e=>{
+    const agent=e.target.closest("[data-agent]");
+    if(agent) {
+      const id=agent.dataset.agent;
+      if(openAgents.has(id)) openAgents.delete(id);
+      else openAgents.add(id);
+      agent.setAttribute("aria-expanded",String(openAgents.has(id)));
+      return;
+    }
     const preset=e.target.closest("[data-preset]");
     if(!preset) return;
     scenario=Number(preset.dataset.preset);
